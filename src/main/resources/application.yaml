@@ -1,0 +1,71 @@
+server:
+  port: 8080
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  application:
+    name: ClaimsAIOllama
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: llama3.1:8b
+        options:
+          temperature: 0.1
+          num-ctx: 4096
+      embedding:
+        model: nomic-embed-text
+        options:
+          num-ctx: 1024
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        remove-existing-vector-store-table: true
+        distance-type: cosine_distance
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    password: 1470
+    url: jdbc:postgresql://localhost/claimAIDB
+    username: postgres
+
+  jpa:
+    database: POSTGRESQL
+    show-sql: false
+    hibernate:
+      ddl-auto: update
+
+logging:
+  level:
+    org:
+    springframework:
+      ai:
+        chat: DEBUG
+        advisor: DEBUG
+      #              embeddings: DEBUG
+      vectorstore:
+#              PGVectorStore: DEBUG
+
+langchain4j:
+  ollama:
+    chat-model:
+      model: llama3.1:8b
+      base-url: http://localhost:11434
+      temperature: 0.1
+      num-ctx: 4096
+      log-requests: false
+      log-responses: false
+
+org:
+  jobrunr:
+    database:
+      type: POSTGRESQL
+    background-job-server:
+      enabled: 'true'
+    dashboard:
+      enabled: 'true'
+      port: 9000
+    jobs:
+      defaultNumberOfRetries: 2
+    backgroundJobServer:
+      permanentlyDeleteDeletedJobsAfter: 1
